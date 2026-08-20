@@ -11,7 +11,7 @@ from typing import Dict  # @UnusedImport
 NUM_CONTEXT_LINES = (50, 500, 5000000)
 
 # Reason last stmt is continued (or C_NONE if it's not).
-C_NONE, C_BACKSLASH, C_STRING_FIRST_LINE, C_STRING_NEXT_LINES, C_BRACKET = range(5)
+(C_NONE, C_BACKSLASH, C_STRING_FIRST_LINE, C_STRING_NEXT_LINES, C_BRACKET) = range(5)
 
 # Find what looks like the start of a popular stmt.
 
@@ -159,9 +159,9 @@ class StringTranslatePseudoMapping(Mapping):
 
 
 class RoughParser:
-    def __init__(self, indent_width, tab_width):
+    def __init__(self, indent_width, tabwidth):
         self.indent_width = indent_width
-        self.tab_width = tab_width
+        self.tabwidth = tabwidth
 
     def set_str(self, s):
         assert len(s) == 0 or s[-1] == "\n"
@@ -546,7 +546,7 @@ class RoughParser:
             while str[j] in " \t":
                 j = j + 1
             extra = self.indent_width
-        return len(str[i:j].expandtabs(self.tab_width)) + extra
+        return len(str[i:j].expandtabs(self.tabwidth)) + extra
 
     # Return number of physical lines in last stmt (whether or not
     # it's an interesting stmt!  this is intended to be called when
@@ -612,7 +612,7 @@ class RoughParser:
             while str[i] not in " \t\n":
                 i = i + 1
 
-        return len(str[self.stmt_start : i].expandtabs(self.tab_width)) + 1
+        return len(str[self.stmt_start : i].expandtabs(self.tabwidth)) + 1
 
     # Return the leading whitespace on the initial line of the last
     # interesting stmt.
@@ -680,7 +680,7 @@ class HyperParser:
 
         self.text = text
 
-        parser = RoughParser(text.indent_width, text.tab_width)
+        parser = RoughParser(text.indent_width, text.tabwidth)
 
         def index2line(index):
             return int(float(index))

@@ -21,14 +21,14 @@ class AboutDialog(CommonDialogEx):
     def __init__(self, master):
         super().__init__(master)
 
-        self.title(tr("About Thonny"))
+        self.title(tr("About Tunpy"))
         self.resizable(height=tk.FALSE, width=tk.FALSE)
 
         default_heading_font = tkinter.font.nametofont("TkHeadingFont")
         heading_font = default_heading_font.copy()
         heading_font.configure(size=int(default_heading_font["size"] * 1.7), weight="bold")
         heading_label = ttk.Label(
-            self.main_frame, text="Thonny " + thonny.get_version(), font=heading_font
+            self.main_frame, text="Tunpy " + thonny.get_version(), font=heading_font
         )
         heading_label.grid(pady=(self.get_large_padding(), self.get_small_padding()))
 
@@ -150,7 +150,7 @@ def load_plugin() -> None:
         lambda: open_url("https://github.com/thonny/thonny/issues"),
         group=60,
     )
-    get_workbench().add_command("about", "help", tr("About Thonny"), open_about, group=61)
+    get_workbench().add_command("about", "help", tr("About Tunpy"), open_about, group=61)
 
     # For Mac
     get_workbench().createcommand("tkAboutDialog", open_about)
